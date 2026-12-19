@@ -1,24 +1,7 @@
-# Proposal Builder AI
+# Proposal Builder: fictional review example
 
-AI that builds branded proposals and SOWs from CRM context in minutes, not days.
+A browser-only checklist for reviewing scope, exclusions, acceptance criteria, and the separate written acceptance and purchase-order steps. It does not generate proposals, connect to a CRM, calculate prices, sign documents or send data.
 
-**Live app:** https://zion-support.github.io/proposal-builder-ai/ · **GitHub:** https://github.com/Zion-support/proposal-builder-ai
+English: https://ziontechgroup.com/proposal-builder-ai/ . Português (Brasil), español, français and Deutsch use the `pt/`, `es/`, `fr/` and `de/` paths respectively.
 
-## Features
-- Auto-pull client and deal context from CRM
-- Scope, pricing and timeline generation
-- Branded PDF/HTML export with e-sign links
-
-## Part of the Zion AI App Network
-- 🏠 Homepage: https://ziontechgroup.com
-- 🌐 App Showcase: https://zion-support.github.io/apps/
-- 🧭 Master directory: https://github.com/Zion-support/zion-app-network
-- 🔗 Interlinks: see [NETWORK.md](NETWORK.md)
-
-## Related apps
-- [Quote Builder AI](https://zion-support.github.io/quote-builder-ai/)
-- [Contract Obligation Tracker](https://zion-support.github.io/contract-obligation-tracker/)
-- [AI Sales Email Copilot](https://zion-support.github.io/ai-sales-email-copilot/)
-
----
-© 2026 Zion Tech Group · [Book a Discovery Call](https://ziontechgroup.com/discovery/)
+Run the isolated Chromium contract with `python tests/review_browser.py` after installing Playwright and Chromium. Tests stub all page requests and never submit data.
