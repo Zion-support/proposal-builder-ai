@@ -1,6 +1,6 @@
-# Proposal Builder AI — Network Interlinks
+# Proposal Builder: fictional review checklist — network links
 
-Part of the **Zion AI App Network** (660+ interlinked apps).
+A fixed, browser-only example for reviewing scope, exclusions, acceptance criteria and the separate written acceptance, purchase order and work release. It does not generate proposals, estimate prices, connect to a CRM or send data. Part of the **Zion AI App Network**.
 
 ## Core links
 - Homepage: https://ziontechgroup.com
@@ -18,7 +18,7 @@ Part of the **Zion AI App Network** (660+ interlinked apps).
 | AI Sales Email Copilot | https://zion-support.github.io/ai-sales-email-copilot/ | https://github.com/Zion-support/ai-sales-email-copilot |
 
 ## Get started
-- Book a free Discovery Call: https://ziontechgroup.com/discovery/
+- Free online Discovery: https://ziontechgroup.com/discovery/
 - Plans & pricing: https://ziontechgroup.com/en/plans/
 
 ## 💼 Sales & Lead Gen AI Suite (network interlink)
