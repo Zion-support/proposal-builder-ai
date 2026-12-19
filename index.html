@@ -1,20 +1,47 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Proposal Builder AI — Zion Tech Group</title><meta name="description" content="AI that builds branded proposals and SOWs from CRM context in minutes, not days.">
-<style>body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#f8fafc;color:#0f172a}header{background:linear-gradient(135deg,#0b1b3a,#14306b);color:#fff;padding:36px 20px;text-align:center}header h1{margin:0 0 8px}header p{color:#cbd5e1}nav a{color:#93c5fd;margin:0 8px;text-decoration:none;font-size:.85rem;font-weight:600}main{max-width:880px;margin:0 auto;padding:28px 20px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:16px}button{background:#22c55e;border:0;color:#052e16;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;margin:8px 0}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:.9rem}th{background:#f1f5f9}footer{text-align:center;color:#64748b;font-size:.8rem;padding:20px}footer a{color:#2563eb}.badge{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600}</style></head><body>
-<header><h1>Proposal Builder AI</h1><p>From CRM context to a branded, priced proposal in minutes.</p>
-<nav><a href="https://ziontechgroup.com">Zion Tech Group</a><a href="https://zion-support.github.io/apps/">App Showcase</a><a href="https://github.com/Zion-support/zion-app-network">App Network Hub</a><a href="https://github.com/Zion-support/proposal-builder-ai">GitHub</a></nav></header>
-<main>
-<div class="card"><span class="badge">Sales</span><h2>Interactive demo</h2>
-<p>Sample data below — click the button to run the analysis.</p>
-<button onclick="run()">Generate proposal outline</button><div id="out"></div></div>
-<div class="card"><h2>About</h2><p>AI that builds branded proposals and SOWs from CRM context in minutes, not days.</p><ul><li>Auto-pull client and deal context from CRM</li><li>Scope, pricing and timeline generation</li><li>Branded PDF/HTML export with e-sign links</li></ul>
-<p>Need this customized or integrated? <a href="https://ziontechgroup.com/discovery/">Book a free Discovery Call</a>.</p></div>
-<div class="card"><h2>Related apps in the network</h2><ul><li><a href="https://zion-support.github.io/quote-builder-ai/">Quote Builder AI</a></li><li><a href="https://zion-support.github.io/contract-obligation-tracker/">Contract Obligation Tracker</a></li><li><a href="https://zion-support.github.io/ai-sales-email-copilot/">AI Sales Email Copilot</a></li><li><a href="https://zion-support.github.io/apps/">Full App Showcase →</a></li></ul></div>
-</main>
-<footer>Part of the <a href="https://zion-support.github.io/apps/">Zion AI App Network</a> · <a href="https://ziontechgroup.com">ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network">Master directory</a></footer>
-<script>
-const data=[["Executive summary","Managed IT + AI automation for 240-seat org, 24/7 coverage"],["Scope","Help desk, monitoring, patching, AI ticket triage"],["Timeline","Kickoff wk1 · Migration wk2-4 · Steady state wk5"],["Investment","$18,500/mo + $12,000 one-time onboarding"],["Next steps","E-sign by Oct 15 for Nov 1 start"]];
-function run(){let h='<table><tr><th>Section</th><th>Content preview</th></tr>';for(const r of data){h+='<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>';}document.getElementById('out').innerHTML=h+'</table>';}
-run();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposal Builder: review example | Zion Tech Group</title>
+  <meta name="description" content="Review an example scope and its acceptance criteria before sending a proposal. The checklist is fixed and works in this browser. It does not generate a proposal, estimate prices or collect or send data.">
+  <link rel="canonical" href="https://ziontechgroup.com/proposal-builder-ai/">
+  <link rel="alternate" hreflang="en" href="https://ziontechgroup.com/proposal-builder-ai/">
+  <link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/proposal-builder-ai/pt/">
+  <link rel="alternate" hreflang="es" href="https://ziontechgroup.com/proposal-builder-ai/es/">
+  <link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/proposal-builder-ai/fr/">
+  <link rel="alternate" hreflang="de" href="https://ziontechgroup.com/proposal-builder-ai/de/">
+  <link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/proposal-builder-ai/">
+  <link rel="stylesheet" href="assets/review.css">
+</head>
+<body>
+  <header>
+    <h1>Proposal Builder: review example</h1>
+    <nav class="languages" aria-label="Languages">
+      <a href="https://ziontechgroup.com/proposal-builder-ai/" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="https://ziontechgroup.com/proposal-builder-ai/pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+      <a href="https://ziontechgroup.com/proposal-builder-ai/es/" lang="es" hreflang="es">Español</a>
+      <a href="https://ziontechgroup.com/proposal-builder-ai/fr/" lang="fr" hreflang="fr">Français</a>
+      <a href="https://ziontechgroup.com/proposal-builder-ai/de/" lang="de" hreflang="de">Deutsch</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="example-heading">
+      <h2 id="example-heading">Fictional proposal review</h2>
+      <p id="limits">Review an example scope and its acceptance criteria before sending a proposal. The checklist is fixed and works in this browser. It does not generate a proposal, estimate prices or collect or send data.</p>
+      <details open>
+        <summary>Show or hide the checklist</summary>
+        <ol id="sample" aria-describedby="limits">
+          <li><strong>Scope</strong><p>One on-site visit to check a workstation and document the findings.</p></li>
+          <li><strong>Exclusions</strong><p>No repairs, replacement parts or additional visits are included.</p></li>
+          <li><strong>Acceptance criteria</strong><p>The written report lists the checks, findings and open issues for the client to review.</p></li>
+          <li><strong>Written acceptance</strong><p>Record the client’s written acceptance of the proposal and match it to the agreed scope.</p></li>
+          <li><strong>Purchase order and release</strong><p>Verify the purchase order separately. Do not schedule a visit, order parts or commit a supplier until both are in place and the work has been released.</p></li>
+        </ol>
+      </details>
+    </section>
+    <p class="return"><a class="directory-return" href="https://ziontechgroup.com/zion-app-network/directory-en.html" hreflang="en">← Back to the App Network directory</a></p>
+  </main>
+  <footer>Zion Tech Group · <a href="https://github.com/Zion-support/proposal-builder-ai">GitHub</a></footer>
+</body>
+</html>
