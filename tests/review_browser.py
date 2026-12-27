@@ -11,6 +11,14 @@ BASE = ORIGIN + "/proposal-builder-ai/"
 LOCALES = {"en": "en", "pt": "pt-BR", "es": "es", "fr": "fr", "de": "de"}
 APP = {code: BASE + ("" if code == "en" else code + "/") for code in LOCALES}
 BACK = {code: f"{ORIGIN}/zion-app-network/directory-{code}.html" for code in LOCALES}
+COST = {code: ORIGIN + "/quote-builder-ai/" + ("" if code == "en" else code + "/") for code in LOCALES}
+COST_LIMITS = {
+    "en": ("No data is transferred", "no approved quote, purchase or dispatch authorization"),
+    "pt": ("Nenhum dado é transferido", "não constitui cotação aprovada nem autorização de compra ou despacho"),
+    "es": ("No se transfieren datos", "no constituye una cotización aprobada ni una autorización de compra o movilización"),
+    "fr": ("Aucune donnée n’est transférée", "ni devis approuvé, ni autorisation d’achat ou d’intervention"),
+    "de": ("werden keine Daten übertragen", "kein genehmigtes Angebot und keine Kauf- oder Einsatzfreigabe"),
+}
 TITLES = {
     "en": "Fictional proposal review",
     "pt": "Revisão de uma proposta fictícia",
@@ -38,6 +46,10 @@ class ProposalReview(unittest.TestCase):
                             elif url in BACK.values():
                                 code = next(k for k, candidate in BACK.items() if url == candidate)
                                 route.fulfill(body=f'<html lang="{LOCALES[code]}"><main>Directory</main></html>',
+                                              content_type="text/html; charset=utf-8")
+                            elif route.request.method == "GET" and url in COST.values():
+                                code = next(k for k, candidate in COST.items() if url == candidate)
+                                route.fulfill(body=f'<html lang="{LOCALES[code]}"><main id="cost-planner">Cost planner fixture</main></html>',
                                               content_type="text/html; charset=utf-8")
                             else:
                                 route.abort()
@@ -81,7 +93,27 @@ class ProposalReview(unittest.TestCase):
                                 back = page.locator("a.directory-return")
                                 expect(back).to_have_attribute("href", BACK[code])
                                 expect(back).to_have_attribute("hreflang", lang)
+                                planner = page.locator("#cost-planner-link")
+                                expect(planner).to_have_attribute("href", COST[code])
+                                expect(planner).to_have_attribute("lang", lang)
+                                expect(planner).to_have_attribute("hreflang", lang)
+                                for limit in COST_LIMITS[code]:
+                                    expect(page.locator("#cost-planning-note")).to_contain_text(limit)
+                                before = sample.inner_text()
                                 page.locator("summary").press("Tab")
+                                expect(planner).to_be_focused()
+                                page.keyboard.press("Enter")
+                                expect(page).to_have_url(COST[code])
+                                expect(page.locator("html")).to_have_attribute("lang", lang)
+                                expect(page.locator("#cost-planner")).to_be_visible()
+                                page.go_back()
+                                expect(page).to_have_url(APP[code])
+                                expect(sample).to_be_visible()
+                                expect(sample.locator("li")).to_have_count(5)
+                                self.assertEqual(sample.inner_text(), before)
+                                page.locator("summary").press("Tab")
+                                expect(planner).to_be_focused()
+                                page.keyboard.press("Tab")
                                 expect(back).to_be_focused()
                                 page.keyboard.press("Enter")
                                 expect(page).to_have_url(BACK[code])
